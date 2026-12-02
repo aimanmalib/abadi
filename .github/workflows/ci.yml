@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm i -g pnpm@12.9.1 && pnpm install --frozen-lockfile
+      - run: cd web && npm ci --no-audit --no-fund
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Contracts (unit, fuzz, invariant)
+        working-directory: contracts
+        run: forge build && forge test
+      - name: Typecheck and unit tests
+        run: pnpm typecheck && pnpm test && cd web && npx tsc --noEmit
+      - name: Build the PWA and server
+        run: cd web && npx vite build && cd .. && node scripts/build-server.mjs
+      - name: Secret scan of the history
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
