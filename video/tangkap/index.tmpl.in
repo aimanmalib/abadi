@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- SUMBER (index.tmpl, kaedah v2 pakej juri). Written by video/tangkap/tmpl.py from video/tangkap/index.tmpl.in and the capture log. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      @font-face { font-family: "Spectral"; font-weight: 700; src: url(data:font/woff2;base64,@SER@) format("woff2"); }
+      @font-face { font-family: "Public Sans"; font-weight: 400; src: url(data:font/woff2;base64,@SAN@) format("woff2"); }
+      :root { --t-paper: #e7ece9; --t-ink: #16302a; --t-curtain: #2a7a97; --t-muted: #4c625c; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--t-paper); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--t-paper); color: var(--t-ink); font-family: "Public Sans", sans-serif; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--t-paper); }
+      .shot img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: top center; }
+      .end { display: flex; flex-direction: column; justify-content: center; padding: 0 180px; }
+      .end .mark { width: 120px; height: 120px; margin-bottom: 40px; }
+      .end h1 { font: 700 150px/1 "Spectral", sans-serif; letter-spacing: -0.01em; }
+      .end p { font: 400 52px/1.25 "Public Sans", sans-serif; margin-top: 28px; max-width: 1400px; }
+      .end .url { color: var(--t-curtain); margin-top: 44px; font-weight: 400; }
+      .end .fine { position: absolute; left: 180px; bottom: 72px; font: 400 30px/1.35 "Public Sans", sans-serif; color: var(--t-muted); }
+      .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 400 40px/1.25 "Public Sans", sans-serif; color: #fff; background: rgba(22, 48, 42, 0.9); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+      @SCENES@
+      <div id="s-close" class="clip scene end" data-start="@CLOSE0@" data-duration="@CLOSED@" data-track-index="1" data-track-kind="graphics">
+        <svg class="mark" viewBox="0 0 32 32"><rect x="4" y="17" width="24" height="11" rx="1.5" fill="#3f5b54"/><path d="M4 13.5c4-2.4 8 2.4 12 0s8-2.4 12 0" fill="none" stroke="#2a7a97" stroke-width="2.2" stroke-linecap="round"/><path d="M4 8.5c4-2.4 8 2.4 12 0s8-2.4 12 0" fill="none" stroke="#2a7a97" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <h1 id="close-t">{{tajuk}}</h1>
+        <p>{{slogan}}</p>
+        <p class="url" id="close-u">{{url}}</p>
+        <div class="fine">{{label_ai}}</div>
+      </div>
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      @JS@
+      tl.fromTo("#close-t", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, @CLOSEJS@);
+      tl.fromTo("#close-u", { opacity: 0 }, { opacity: 1, duration: 0.4 }, @CLOSEJS@ + 0.8);
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

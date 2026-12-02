@@ -1,0 +1,50 @@
+{
+ "_nota": "Nilai filem (kaedah v2) yang boleh diubah tanpa sentuh kod: tempoh, masa mula setiap baris suara (saat), had sari kata, teks {{kunci}} templat. Lepas ubah: python3 -P -E ~/hackathon/pakej video bina <repo>",
+ "tempoh": 85.1,
+ "sari": {
+  "maks_perkataan": 7,
+  "tanpa": [
+   "close"
+  ]
+ },
+ "suara": [
+  {
+   "id": "hook",
+   "mula": 0.4
+  },
+  {
+   "id": "idea",
+   "mula": 10.22
+  },
+  {
+   "id": "give",
+   "mula": 24.6
+  },
+  {
+   "id": "release",
+   "mula": 35.22
+  },
+  {
+   "id": "qorex",
+   "mula": 48.72
+  },
+  {
+   "id": "attack",
+   "mula": 55.82
+  },
+  {
+   "id": "ledger",
+   "mula": 67.48
+  },
+  {
+   "id": "close",
+   "mula": 76.26
+  }
+ ],
+ "teks": {
+  "tajuk": "Abadi",
+  "slogan": "An endowment that outlasts Q-Day. The gift stays; the benefit leaves only with two of three post-quantum signatures.",
+  "url": "abadi.sasateguh.com",
+  "label_ai": "Voice: AI clone of the author's own voice (ElevenLabs). QoreChain testnet, test QOR only."
+ }
+}

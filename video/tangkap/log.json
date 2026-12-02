@@ -1,0 +1,57 @@
+{
+ "base": "https://abadi.sasateguh.com",
+ "at": "2026-12-02T15:48:39.948Z",
+ "scenes": {
+  "hero": {
+   "url": "https://abadi.sasateguh.com/?lang=en",
+   "principal": "2.03",
+   "income": "0.29"
+  },
+  "rules": {
+   "url": "https://abadi.sasateguh.com/?lang=en"
+  },
+  "release": {
+   "url": "https://abadi.sasateguh.com/trustees?lang=en",
+   "tx": "/go/tx/AB56DED200065C47615C5A98B4C6B28C8078E0CE07C99941F8DD0A33EB078526",
+   "seals": [
+    "ML-DSA-87 signature checked on chain\ntrustee 1\n4,627-byte signature · sha256 cd78d9a02fa768ad…",
+    "ML-DSA-87 signature checked on chain\ntrustee 2\n4,627-byte signature · sha256 72b79cdd0000e70e…"
+   ]
+  },
+  "attack": {
+   "url": "https://abadi.sasateguh.com/try?lang=en",
+   "refused": [
+    "BadSignature",
+    "DuplicateSigner",
+    "NotTrustee",
+    "OverRate",
+    "PrincipalLocked",
+    "BadSignature"
+   ]
+  },
+  "ledger": {
+   "url": "https://abadi.sasateguh.com/ledger?lang=en",
+   "releases": 6,
+   "gifts": 5
+  },
+  "hero-ms": {
+   "url": "https://abadi.sasateguh.com/?lang=ms"
+  },
+  "give-popup": {
+   "from": "evidence/qorex/4-qorex-gift-popup.png",
+   "run": "evidence/qorex-real.json"
+  },
+  "give-booked": {
+   "from": "evidence/qorex/5-gift-booked.png",
+   "run": "evidence/qorex-real.json"
+  },
+  "qorex-popup": {
+   "from": "evidence/qorex/6-qorex-signarbitrary-popup.png",
+   "run": "evidence/qorex-real.json"
+  },
+  "qorex-released": {
+   "from": "evidence/qorex/7-release-trustee1-and-qorex.png",
+   "run": "evidence/qorex-real.json"
+  }
+ }
+}

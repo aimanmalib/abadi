@@ -1,0 +1,48 @@
+{
+ "_nota": "Narration for the Abadi demo film. sari = caption and the words spoken. Every claim maps to video/tangkap/log.json (a press of the live site on 2 December 2026, UTC), evidence/qorex-real.json (the real QoreX 0.4.6 runs) or the contract source.",
+ "baris": [
+  {
+   "id": "hook",
+   "sari": "A school's endowment makes donors two promises. The gift itself is never spent, and only a modest benefit is paid out. Donors rarely see either promise kept."
+  },
+  {
+   "id": "idea",
+   "sari": "Abadi puts both promises in a contract on the QoreChain testnet. The principal is locked for good. Income leaves only when two of three trustees sign with ML-DSA-87 keys, and never faster than one percent of the principal per hour."
+  },
+  {
+   "id": "give",
+   "sari": "A donor gives from the real QoreX wallet. One transaction sends the QOR and books it as principal, and the chain verified its ML-DSA-87 signature."
+  },
+  {
+   "id": "release",
+   "sari": "Paying the school takes two trustees. Each signs the exact recipient, amount, purpose and release number. The contract reads each key from the chain's registry and checks both signatures with pqcVerify."
+  },
+  {
+   "id": "qorex",
+   "sari": "Trustee three lives in QoreX. Its signArbitrary signature, together with trustee one's, paid the school."
+  },
+  {
+   "id": "attack",
+   "sari": "Now try to empty it. A forged bit, one trustee twice, a stranger with a real post-quantum key, more than the rate, the principal itself, and a replay. The contract refuses all six."
+  },
+  {
+   "id": "ledger",
+   "sari": "Every gift and release is on the ledger, read from the contract, with its transaction. In English and Malay, as an app you can install."
+  },
+  {
+   "id": "close",
+   "sari": "Abadi. An endowment that outlasts Q-Day. Try it at abadi.sasateguh.com.",
+   "baca": "Abadi. An endowment that outlasts Q-Day. Try it at abadi dot sasateguh dot com."
+  }
+ ],
+ "sebut": {
+  "ML-DSA-87": "M L D S A eighty-seven",
+  "pqcVerify": "P Q C verify",
+  "QoreChain": "Core Chain",
+  "QoreX": "Core X",
+  "QOR": "Q O R",
+  "signArbitrary": "sign arbitrary",
+  "Abadi": "Ah-bah-dee",
+  "Q-Day": "Q Day"
+ }
+}
