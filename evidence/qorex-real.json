@@ -1,0 +1,34 @@
+{
+  "what": "A gift and a trustee signature from the real QoreX 0.4.6 browser extension (Chrome Web Store id cflpnggbnnifibblifgbeobogdpfjpcg), driven in Playwright Chromium on the build host, against the live site https://abadi.sasateguh.com.",
+  "network": "qorechain-diana (EVM chain id 9800)",
+  "wallet": {
+    "native": "qor10ws822lk0lqvnp4w9uzauhsvdvaks3t33nr9wr",
+    "evm": "0x7ba0752bf67fc0c986ae2f05de5e0c6b3b684571",
+    "note": "A test wallet created in QoreX for the fest; QoreX registered its ML-DSA-87 key itself. It is trustee 3 of AbadiFund. Its recovery phrase is not in this repository."
+  },
+  "fund": "0xb7cde6ff51faa72841495ee10c16e5f730b0b7fd",
+  "steps": [
+    { "step": "connect", "how": "Connect (RainbowKit with @qorechain/qorex-rainbowkit) -> QoreX popup 'wants to connect' -> Connect", "screenshot": "qorex/2-qorex-connect-popup.png" },
+    {
+      "step": "gift (the Quantum Pass hybrid-signed transaction)",
+      "how": "Give -> Principal -> 0.01 QOR -> 'Give 0.01 QOR with QoreX' -> QoreX popup 'requests a signature: MsgSend, MsgCrossVMCall' -> Approve",
+      "tx": "EEFE746DE3B4C913178641F8BBE79DC863EC6BFC8266D18000DC1A85000A753D",
+      "explorer": "https://explore.qore.network/tx/EEFE746DE3B4C913178641F8BBE79DC863EC6BFC8266D18000DC1A85000A753D?network=testnet",
+      "block": 11154107,
+      "time": "2026-12-02T15:34:21Z",
+      "checked": "code 0; messages MsgSend (10000 uqor to the fund's qor1 address) + MsgCrossVMCall endowPending; extension /qorechain.pqc.v1.PQCHybridSignature algorithm 1 (ML-DSA-87, 4,627-byte signature); events pqc_hybrid_verify status=verified, crossvm_response executed; AbadiFund gift(3) = donor 0x7bA0752B…684571, 0.01 QOR, principal",
+      "screenshots": ["qorex/4-qorex-gift-popup.png", "qorex/5-gift-booked.png"]
+    },
+    {
+      "step": "release co-signed by QoreX as trustee 3",
+      "how": "Trustees -> 'Sign with QoreX as trustee 3' -> QoreX popup 'asks you to sign a message ... Signing it moves no funds' showing the release data 0xf803d7a3…f490a6 -> Approve. The page sends QoreX's ML-DSA-87 signature to the server, trustee 1's demo key signs the same terms, the relay sends the release.",
+      "tx": "130BB86E397E4DE3FA0937E19F888FEE7D5A7333CF0151D675B6212FC0C9E241",
+      "explorer": "https://explore.qore.network/tx/130BB86E397E4DE3FA0937E19F888FEE7D5A7333CF0151D675B6212FC0C9E241?network=testnet",
+      "block": 11154259,
+      "time": "2026-12-02T15:38:04Z",
+      "checked": "code 0; AbadiFund payout(2) = 0.001 QOR to the school, signers 0xc47Ae95b…31e1c2 (trustee 1) and 0x7bA0752B…684571 (trustee 3, QoreX); the contract ran pqcKeyStatus + pqcVerify on both QoreSign v1 signatures",
+      "screenshots": ["qorex/6-qorex-signarbitrary-popup.png", "qorex/7-release-trustee1-and-qorex.png"]
+    }
+  ],
+  "found_on_the_way": "The first co-signed attempt failed with 'request too large': the server's 8 KB body limit was below one ML-DSA-87 signature in hex. Fixed in commit 800529b and redeployed before the successful run."
+}
