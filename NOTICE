@@ -1,0 +1,38 @@
+Abadi
+Copyright 2026 Aiman Malib
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Abadi was built for Build Before Q-Day: The QoreChain Developer Fest.
+
+web/ started as the unmodified output of the official scaffolder
+(npx create-qorechain-dapp@0.14.0, template viem-wagmi); the first commit of
+this repository is that output.
+
+This product follows patterns from the QoreChain workshop examples:
+
+  qorechain/build-before-qday
+  https://github.com/qorechain/build-before-qday
+  Copyright 2026 QoreChain
+  Licensed under the Apache License, Version 2.0
+
+  - workshop-2/01-qday-vault (pqcVerify and pqcKeyStatus calls)
+  - workshop-3/02-cross-vm (native-lane helpers, EVM windows)
+
+The QoreSign message-signing-v1 test vectors in contracts/test and test/
+come from qorechain/qoresign (Apache-2.0, Copyright 2026 QoreChain
+Association).
+
+It also reuses code from earlier entries by the same author, built during
+the same fest and published under Apache-2.0:
+
+  - Mentari, https://github.com/aimanmalib/mentari (Pqc.sol key checks)
+  - Sisir, https://github.com/aimanmalib/sisir (QoreSign v1 message format,
+    QoreX signArbitrary and MsgCrossVMCall paths)
+  - Tirai, https://github.com/aimanmalib/tirai (account, chain and deploy
+    scripts)
+
+Where code is adapted, the source file says so in a header comment.
+
+Third-party packages keep their own licences. They are listed with their
+versions in package.json, web/package.json, the lockfiles and contracts/lib.
