@@ -40,10 +40,11 @@ claim of compliance with any school or authority.
 
 ## Judges in 2 minutes
 
-1. Open <https://abadi.sasateguh.com/try> and press **Try all six**: six releases that should not pay, each refused by
-   the real contract on the testnet (`eth_call`, nothing is sent), with the contract's own error.
-2. Open **Trustees** and press **Sign as trustees 1 and 2 and release**: two ML-DSA-87 signatures, checked on chain,
-   pay 0.001 QOR to the school. The transaction link opens the explorer on testnet.
+1. Open <https://abadi.sasateguh.com> and press **Try to empty it (6 attacks)** on the first screen: six releases
+   that should not pay, each refused by the real contract on the testnet (`eth_call`, nothing is sent), with the
+   contract's own error.
+2. Press **Release with 2 trustees** on the same screen: two ML-DSA-87 signatures, checked on chain, pay 0.001 QOR to
+   the school, and the income figure above drops. **Give 0.01 QOR (no wallet)** raises it again.
 
 The longer walk-through follows. The [demo video](https://abadi.sasateguh.com/video/abadi.mp4) (85 seconds) shows the
 same path on the live site and the real QoreX runs. Its narration is an AI clone of my own voice (ElevenLabs).
@@ -55,10 +56,12 @@ Every button sends a real testnet transaction or asks the real contract.
 
 1. Open <https://abadi.sasateguh.com>. The fund page shows the principal (locked), the income, and what can still be
    released this hour.
-2. **Try to empty it** → **Try all six**. Each test builds a release that should not pay and asks the contract on the
-   testnet with `eth_call`. You should see six refusals: `BadSignature` (one bit changed), `DuplicateSigner`,
-   `NotTrustee` (a stranger with a real registered ML-DSA-87 key), `OverRate`, `PrincipalLocked` and `BadSignature`
-   again (a paid release replayed).
+2. **Try to empty it** → **Try all seven**. Each test builds a release that should not pay and asks the contract on the
+   testnet with `eth_call`. You should see seven refusals: `BadSignature` (one bit changed), `DuplicateSigner`,
+   `NotTrustee` (a stranger with a real registered ML-DSA-87 key), `OverRate`, `PrincipalLocked`, `BadSignature`
+   again (a paid release replayed) and `BadSignatureLength`: an attacker who stole trustee 2's classical secp256k1 key
+   signs with ECDSA (65 bytes), and its classical-only transfer of trustee 2's own QOR is refused by the chain too
+   ("hybrid PQC signature required"), with the balance shown before and after.
 3. **Trustees** → **Sign as trustees 1 and 2 and release**. Two ML-DSA-87 signatures are made, the contract checks
    both on chain, and 0.001 QOR goes to the school's account. The page shows each signature's size (4,627 bytes) and
    a link to the transaction.
