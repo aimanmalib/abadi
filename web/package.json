@@ -1,30 +1,37 @@
 {
-  "name": "web",
+  "name": "abadi-web",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "A Vite + React + wagmi dApp for the QoreChain EVM, with RainbowKit and the QoreX wallet.",
+  "description": "Abadi PWA: an endowment whose principal never leaves, released by 2 of 3 ML-DSA-87 trustees. Started from create-qorechain-dapp (viem-wagmi).",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@qorechain/evm": "^0.14.0",
-    "@qorechain/qorex-rainbowkit": "^0.1.0",
-    "@rainbow-me/rainbowkit": "^2.2.11",
-    "@tanstack/react-query": "^5.59.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "viem": "~2.53.1",
-    "wagmi": "^2.19.5"
+    "@fontsource/public-sans": "5.3.0",
+    "@fontsource/spectral": "5.3.0",
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/qorex-rainbowkit": "0.1.0",
+    "@qorechain/qorex-types": "0.1.0",
+    "@rainbow-me/rainbowkit": "2.2.11",
+    "@scure/base": "1.2.6",
+    "@tanstack/react-query": "5.108.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "viem": "2.53.1",
+    "wagmi": "2.19.5"
   },
   "devDependencies": {
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.3.0",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.0"
+    "@playwright/test": "1.58.2",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vitest": "3.2.7"
   }
 }

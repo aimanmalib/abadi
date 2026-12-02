@@ -47,7 +47,7 @@ async function funds() {
 }
 
 const app = createApp({
-  reader, actions, funds, log,
+  reader, actions, funds, log, trustees: chain.trustees.map((x) => getAddress(x.evm) as Hex),
   writes: new RateLimiter(limits),
   checks: new RateLimiter({ perIpWrites: 40, perIpWindowMinutes: 10, dailyWrites: 5000 }),
   staticDir: resolve(root, process.env.ABADI_STATIC ?? "web/dist"),

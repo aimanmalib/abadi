@@ -24,12 +24,15 @@ beforeAll(async () => {
       donate: async (kind, qor) => { calls.push(`donate ${kind} ${qor}`); return { tx: "AB", height: 1, kind, qor, donor: "qor1" }; },
       release: async (qor) => { calls.push(`release ${qor}`); return { tx: "CD", height: 2, nonce: "1", data: "0x", signatures: [] } as any; },
       preview: async () => ({}) as any,
+      cosign: async () => ({}) as any,
+      trusteesReady: async () => ({ "0x1": true }),
       attack: async (kind) => { if (kind === "replay") throw new ActionError("nothing", 409, "nothing_to_replay"); return { kind, refused: { errorName: "BadSignature", args: [] }, detail: {} }; },
     },
     writes: new RateLimiter({ perIpWrites: 2, perIpWindowMinutes: 30, dailyWrites: 100 }),
     checks: new RateLimiter({ perIpWrites: 100, perIpWindowMinutes: 10, dailyWrites: 1000 }),
     funds: async () => ({ paused, relayQor: 10, donorQor: 2 }),
     publicConfig: { fund: { address: "0x1" } },
+    trustees: ["0x1", "0x2", "0x3"],
     staticDir: dir,
   });
   server = createServer((q, s) => void app(q, s));

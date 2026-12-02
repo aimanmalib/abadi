@@ -1,0 +1,23 @@
+# Abadi: one container (PWA + no-wallet demo) behind the host's reverse proxy. No published port.
+# Run through deploy/deploy.sh, which sources deploy/hos.env (host values, not tracked) first.
+name: abadi
+services:
+  abadi:
+    image: abadi:${ABADI_TAG:-latest}
+    container_name: abadi
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      ABADI_ACCOUNTS: /run/abadi/accounts.json
+    volumes:
+      - ${ABADI_SECRETS_DIR:?set ABADI_SECRETS_DIR in deploy/hos.env}:/run/abadi:ro
+      - ${ABADI_VIDEO_DIR:?set ABADI_VIDEO_DIR in deploy/hos.env}:/app/web/dist/video:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cpus: 0.5
+    mem_limit: 384m
+    networks: [proxy]
+networks:
+  proxy:
+    name: ${ABADI_NETWORK:?set ABADI_NETWORK in deploy/hos.env}
+    external: true

@@ -1,0 +1,32 @@
+# Route for the public host name to the abadi container (filled in by deploy/deploy.sh).
+# The page is sent with no-transform, so the CDN in front does not compress it; the compress middleware here does.
+http:
+  routers:
+    abadi:
+      entryPoints: [https]
+      rule: Host(`@DOMAIN@`)
+      service: abadi-svc
+      middlewares: [abadi-compress]
+      tls:
+        certResolver: @CERT_RESOLVER@
+      priority: 100
+    abadi-http:
+      entryPoints: [http]
+      rule: Host(`@DOMAIN@`)
+      service: abadi-svc
+      middlewares: [abadi-https]
+      priority: 100
+  middlewares:
+    abadi-compress:
+      compress:
+        minResponseBodyBytes: 256
+        excludedContentTypes: [image/png, image/jpeg, image/webp, font/woff2, font/woff, video/mp4]
+    abadi-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    abadi-svc:
+      loadBalancer:
+        servers:
+          - url: http://abadi:8080

@@ -1,0 +1,14 @@
+node_modules
+web/node_modules
+state
+.env*
+dist
+web/dist
+dist-server
+contracts/out
+contracts/cache
+contracts/lib
+test-results
+web/test-results
+video
+.git

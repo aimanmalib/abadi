@@ -10,7 +10,8 @@ import type { RateLimiter } from "./limits.js";
 
 export interface AppDeps {
   reader: Pick<FundReader, "getState" | "getLedger">;
-  actions: Pick<Actions, "donate" | "release" | "preview" | "attack">;
+  actions: Pick<Actions, "donate" | "release" | "preview" | "attack" | "cosign" | "trusteesReady">;
+  trustees: `0x${string}`[];
   writes: Pick<RateLimiter, "take">;
   checks: Pick<RateLimiter, "take">;
   /** The demo accounts' balances: below the floors, writes pause with a clear reason. */
@@ -66,6 +67,7 @@ async function readBody(req: IncomingMessage, max = 8 * 1024): Promise<any> {
 }
 
 export function createApp(d: AppDeps) {
+  let ready: Record<string, boolean> | undefined;
   function serveStatic(req: IncomingMessage, res: ServerResponse, path: string) {
     const rel = normalize(decodeURIComponent(path)).replace(/^(\.\.[/\\])+/, "");
     let file = join(d.staticDir, rel);
@@ -113,6 +115,10 @@ export function createApp(d: AppDeps) {
       return json(res, 200, { ...state, demo: funds });
     }
     if (path === "/api/ledger" && !post) return json(res, 200, await d.reader.getLedger());
+    if (path === "/api/trustees" && !post) {
+      ready ??= await d.actions.trusteesReady(d.trustees);
+      return json(res, 200, { ready });
+    }
     if (!post) return json(res, 405, { error: "method not allowed" });
     const body = await readBody(req);
     if (path === "/api/attack") {
@@ -125,6 +131,12 @@ export function createApp(d: AppDeps) {
       await guardWrite(req);
       const out = await d.actions.release(Number(body.qor), String(body.purpose ?? ""));
       d.log?.(`release ${"tx" in out ? out.tx : `refused ${out.refused?.errorName}`}`);
+      return json(res, 200, out);
+    }
+    if (path === "/api/release/cosign") {
+      await guardWrite(req);
+      const out = await d.actions.cosign(Number(body.qor), String(body.purpose ?? ""), String(body.nonce ?? ""), String(body.signature ?? ""), d.trustees[2]!);
+      d.log?.(`cosign ${"tx" in out ? out.tx : `refused ${out.refused?.errorName}`}`);
       return json(res, 200, out);
     }
     if (path === "/api/donate") {

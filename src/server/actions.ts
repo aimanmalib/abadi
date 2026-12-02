@@ -115,6 +115,37 @@ export class Actions {
     return { tx: out.hash, height: out.height, ...signed };
   }
 
+  /**
+   * Trustee 3 signed in its own QoreX wallet (signArbitrary over releaseData); trustee 1's demo key adds the second
+   * signature. The terms must be the current ones (same nonce), and the contract checks both signatures.
+   */
+  async cosign(amountQor: number, purpose: string, nonce: string, signature: string, trustee3: Hex) {
+    if (!/^0x[0-9a-fA-F]{9254}$/.test(signature)) throw new ActionError("the signature must be 4,627 bytes of hex");
+    const t = await this.terms(this.amount(amountQor), this.purpose(purpose));
+    if (String(t.nonce) !== nonce) throw new ActionError("another release was paid meanwhile; sign the new terms", 409, "stale");
+    const sigs = [this.sign(0, t), signature as Hex] as [Hex, Hex];
+    const signers = [getAddress(this.d.demoTrustees[0].evm), getAddress(trustee3)] as [Hex, Hex];
+    const args = [t.to, t.amount, t.purpose, signers, sigs] as const;
+    const signed = { nonce: String(t.nonce), data: releaseData(t), signatures: sigs.map((s, i) => ({ signer: signers[i], bytes: (s.length - 2) / 2, sha256: sha(s) })) };
+    const refused = await this.simulate(args);
+    if (refused) return { refused, ...signed };
+    const data = encodeFunctionData({ abi: fundAbi, functionName: "release", args });
+    const acc = this.d.relay.acc;
+    const msg = { typeUrl: CROSS_VM_CALL, value: { sender: acc.cosmos, sourceVm: "cosmwasm", targetVm: "evm", targetContract: this.fund, payload: Buffer.from(data.slice(2), "hex"), funds: [], async: false } };
+    const out = await this.d.relay.send([msg], this.d.limits.releaseGas);
+    this.d.reader.invalidate();
+    return { tx: out.hash, height: out.height, ...signed };
+  }
+
+  /** Which trustees have a registered, possession-proven ML-DSA-87 key (read through the contract). */
+  async trusteesReady(trustees: Hex[]): Promise<Record<string, boolean>> {
+    const out: Record<string, boolean> = {};
+    for (const a of trustees) {
+      out[a.toLowerCase()] = (await this.d.pub.readContract({ address: this.fund, abi: fundAbi, functionName: "isQuantumReady", args: [a] })) as boolean;
+    }
+    return out;
+  }
+
   /** Try to empty the fund one way; returns the contract's own refusal (nothing is sent). */
   async attack(kind: Attack): Promise<{ kind: Attack; refused?: Refusal; accepted?: boolean; detail: Record<string, string> }> {
     const st = await this.d.reader.getState();
