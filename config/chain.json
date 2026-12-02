@@ -1,21 +1,24 @@
 {
   "fund": {
-    "address": "0x48c954ee23de8489fad5375dc2341f8a36785c76",
-    "deployTx": "0x90c7549f6bed630f33e8faa9c2b0e4f2499b7b14c8d1bea992d10ea75b1d0075",
-    "deployBlock": 11152725
+    "address": "0xb7cde6ff51faa72841495ee10c16e5f730b0b7fd",
+    "deployTx": "0xde04635e8b57bbd6fcfaf32ea2e313fa42db5dedb085cdcd4f91ae4892f80220",
+    "deployBlock": 11153022
   },
   "trustees": [
     {
       "native": "qor1c3awjk6qfu2h53qhtjgv5lmsa6ynrcwzxcj3vj",
-      "evm": "0xc47Ae95b404F157a44175c90cA7F70eE8931e1c2"
+      "evm": "0xc47Ae95b404F157a44175c90cA7F70eE8931e1c2",
+      "holder": "demo"
     },
     {
       "native": "qor1tm6sf0y9spjhep62850nzlc4ff6j2aejldkfk6",
-      "evm": "0x5Ef504bC8580657C874A3d1f317F154A75257732"
+      "evm": "0x5Ef504bC8580657C874A3d1f317F154A75257732",
+      "holder": "demo"
     },
     {
-      "native": "qor1exlw06kqw9939nnvzzfel5r0yrm7qk07uxzkca",
-      "evm": "0xc9bEe7eAc0714b12ce6C10939fD06f20f7E059fE"
+      "native": "qor10ws822lk0lqvnp4w9uzauhsvdvaks3t33nr9wr",
+      "evm": "0x7bA0752Bf67FC0C986Ae2F05DE5E0C6b3b684571",
+      "holder": "qorex"
     }
   ],
   "school": {
@@ -29,5 +32,22 @@
   "donor": {
     "native": "qor19tdlhvem7cfrtx3xm2eslzqsvg0mjufd9ks46u",
     "evm": "0x2aDbFbB33BF612359A26DAb30F8810621FB9712D"
-  }
+  },
+  "superseded": [
+    {
+      "address": "0x48c954ee23de8489fad5375dc2341f8a36785c76",
+      "deployTx": "0x90c7549f6bed630f33e8faa9c2b0e4f2499b7b14c8d1bea992d10ea75b1d0075",
+      "deployBlock": 11152725
+    },
+    {
+      "address": "0x85728bd278fcf4efd674a42d9a1cafc25273000b",
+      "deployTx": "0x18c0175a3ea58b22f090dc2fefeb5264101ad7112571c746bbbfe6774f407348",
+      "deployBlock": 11152845
+    },
+    {
+      "address": "0xdca7326b40b0512586f4f9b758d2dc87418117b8",
+      "deployTx": "0x63f95329729340481905e7853db86620812544e2914c897fa9620a08abcc9145",
+      "deployBlock": 11152947
+    }
+  ]
 }

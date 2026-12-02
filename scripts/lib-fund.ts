@@ -42,6 +42,6 @@ export function giftMessages(sender: string, fund: string, kind: "endow" | "give
 }
 
 export async function giftNative(acc: UnifiedAccount, kind: "endow" | "give", uqor: bigint, note: Hex) {
-  const fee = { amount: [{ denom: "uqor", amount: "150000" }], gas: "1000000" };
+  const fee = { amount: [{ denom: "uqor", amount: "70000" }], gas: "700000" };
   return broadcastUnified(acc, "hybrid", giftMessages(acc.cosmos, chainCfg().fund.address, kind, uqor, note), fee);
 }

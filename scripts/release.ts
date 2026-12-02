@@ -24,5 +24,5 @@ console.log("data on chain", onChainData);
 await pub.simulateContract({ account: getAddress(relay.evm), address: fund, abi: fundAbi(), functionName: "release", args });
 console.log("simulation passed: both ML-DSA-87 signatures verified by pqcVerify");
 const data = encodeFunctionData({ abi: fundAbi(), functionName: "release", args });
-const fee = { amount: [{ denom: "uqor", amount: "400000" }], gas: "3000000" };
+const fee = { amount: [{ denom: "uqor", amount: "180000" }], gas: "1800000" };
 console.log("release tx", await broadcastUnified(relay, "hybrid", [crossVmCall(relay.cosmos, fund, data)], fee));

@@ -2,5 +2,10 @@
   "nativeChainId": "qorechain-diana",
   "rateBps": 100,
   "epochSeconds": 3600,
-  "note": "Demo settings: 1% of the principal per hour, so judges can see the cap and its reset. A real fund would use an annual rate such as 4% over a year (rateBps 400, epochSeconds 31536000)."
+  "note": "Demo settings: 1% of the principal per hour, so judges can see the cap and its reset. A real fund would use an annual rate such as 4% over a year (rateBps 400, epochSeconds 31536000).",
+  "qorexTrustee": {
+    "native": "qor10ws822lk0lqvnp4w9uzauhsvdvaks3t33nr9wr",
+    "evm": "0x7ba0752bf67fc0c986ae2f05de5e0c6b3b684571",
+    "note": "Trustee 3 is a QoreX 0.4.6 test wallet (the extension holds its keys; its ML-DSA-87 key was registered by QoreX itself). Trustees 1 and 2 are demo accounts whose keys the demo server holds."
+  }
 }

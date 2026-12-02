@@ -171,6 +171,18 @@ contract AbadiFundTest is QoreTest {
         assertEq(fund.epochCap(), 1 ether);
         assertEq(address(fund).balance, 104.5 ether);
         assertEq(fund.principal(), 100 ether);
+        AbadiFund.Payout memory p = fund.payout(0);
+        assertEq(p.to, school);
+        assertEq(p.amount, 0.5 ether);
+        assertEq(p.signerA, t0);
+        assertEq(p.signerB, t2);
+        assertEq(p.purpose, PURPOSE);
+        assertEq(p.blockNumber, block.number);
+        AbadiFund.Gift memory g = fund.gift(1);
+        assertEq(g.donor, donor);
+        assertEq(g.amount, 5 ether);
+        assertFalse(g.principal);
+        assertTrue(fund.gift(0).principal);
     }
 
     function test_anyTwoTrusteesInAnyOrder() public {
@@ -286,6 +298,14 @@ contract AbadiFundTest is QoreTest {
         fund.release(school, 0.2 ether, PURPOSE, [t0, t1], _sigs(1, 2, school, 0.2 ether, PURPOSE));
         assertEq(address(fund).balance, 100 ether);
         assertEq(fund.available(), 0);
+    }
+
+    /// Asking for the whole balance (principal included) names the principal lock, whatever the rate.
+    function test_wholeBalanceRefusedAsPrincipalLocked() public {
+        _seed(100 ether, 5 ether);
+        bytes[2] memory pre = _sigs(1, 2, school, 105 ether, PURPOSE);
+        vm.expectRevert(abi.encodeWithSelector(AbadiFund.PrincipalLocked.selector, 105 ether, 5 ether));
+        fund.release(school, 105 ether, PURPOSE, [t0, t1], pre);
     }
 
     function test_nothingReleasableWithoutPrincipal() public {

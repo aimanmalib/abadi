@@ -122,5 +122,10 @@ contract AbadiFundInvariantTest is QoreTest {
     function invariant_accounting() public view {
         assertEq(fund.nonce(), handler.releases());
         assertEq(fund.totalReleased(), handler.SCHOOL().balance);
+        uint256 sum;
+        for (uint256 i; i < fund.nonce(); ++i) {
+            sum += fund.payout(i).amount;
+        }
+        assertEq(sum, fund.totalReleased());
     }
 }

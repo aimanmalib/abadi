@@ -55,6 +55,32 @@ contract AbadiFund {
     uint256 public nonce;
     uint256 public donationCount;
 
+    /// One booked gift. Kept in storage as well as in events: events of calls made from the Native lane are not
+    /// served by the EVM log index (measured on diana, 2 December 2026), so the ledger reads these records.
+    struct Gift {
+        address donor;
+        uint256 amount;
+        bytes32 note;
+        bool principal;
+        uint64 blockNumber;
+        uint64 timestamp;
+    }
+
+    /// One release. `id` equals the nonce its signatures carried.
+    struct Payout {
+        address to;
+        uint256 amount;
+        bytes32 purposeHash;
+        address signerA;
+        address signerB;
+        uint64 blockNumber;
+        uint64 timestamp;
+        string purpose;
+    }
+
+    Gift[] private _gifts;
+    Payout[] private _payouts;
+
     /// The epoch the counters below belong to, its cap and what was released in it.
     uint256 public currentEpoch;
     uint256 public epochCap;
@@ -120,8 +146,7 @@ contract AbadiFund {
     /// @param note keccak256 of a public note (or zero).
     function endow(bytes32 note) external payable {
         if (msg.value == 0) revert ZeroAmount();
-        principal += msg.value;
-        emit Endowed(donationCount++, msg.sender, msg.value, note, principal);
+        _bookPrincipal(msg.sender, msg.value, note);
     }
 
     /// @notice Add spendable income, released by the trustees within the rate.
@@ -140,8 +165,7 @@ contract AbadiFund {
     function endowPending(bytes32 note) external {
         uint256 amount = pending();
         if (amount == 0) revert NothingPending();
-        principal += amount;
-        emit Endowed(donationCount++, msg.sender, amount, note, principal);
+        _bookPrincipal(msg.sender, amount, note);
     }
 
     /// @notice Book QOR that arrived by bank transfer as income, credited to the caller (same rule as endowPending).
@@ -151,9 +175,16 @@ contract AbadiFund {
         _bookIncome(msg.sender, amount, note);
     }
 
+    function _bookPrincipal(address donor, uint256 amount, bytes32 note) private {
+        principal += amount;
+        _gifts.push(Gift(donor, amount, note, true, uint64(block.number), uint64(block.timestamp)));
+        emit Endowed(donationCount++, donor, amount, note, principal);
+    }
+
     function _bookIncome(address donor, uint256 amount, bytes32 note) private {
         income += amount;
         totalGiven += amount;
+        _gifts.push(Gift(donor, amount, note, false, uint64(block.number), uint64(block.timestamp)));
         emit Given(donationCount++, donor, amount, note);
     }
 
@@ -179,6 +210,11 @@ contract AbadiFund {
         releasedInEpoch += amount;
         totalReleased += amount;
         income -= amount;
+        _payouts.push(
+            Payout(
+                to, amount, purposeHash, signers[0], signers[1], uint64(block.number), uint64(block.timestamp), purpose
+            )
+        );
         emit Released(nonce++, to, amount, purposeHash, signers[0], signers[1], purpose);
         (bool sent,) = to.call{value: amount}("");
         if (!sent) revert TransferFailed();
@@ -192,14 +228,24 @@ contract AbadiFund {
         if (!isTrustee(signers[0])) revert NotTrustee(signers[0]);
         if (!isTrustee(signers[1])) revert NotTrustee(signers[1]);
         if (signers[0] == signers[1]) revert DuplicateSigner(signers[0]);
+        uint256 avail = available();
+        if (amount > avail) revert PrincipalLocked(amount, avail);
         _roll();
         uint256 allowed = epochCap - releasedInEpoch;
         if (amount > allowed) revert OverRate(amount, allowed);
-        uint256 avail = available();
-        if (amount > avail) revert PrincipalLocked(amount, avail);
     }
 
     // ---------------------------------------------------------------- views
+
+    /// Gift `id` (0 … donationCount − 1).
+    function gift(uint256 id) external view returns (Gift memory) {
+        return _gifts[id];
+    }
+
+    /// Release `id` (0 … nonce − 1).
+    function payout(uint256 id) external view returns (Payout memory) {
+        return _payouts[id];
+    }
 
     function trustees() external view returns (address[3] memory) {
         return [trustee0, trustee1, trustee2];

@@ -8,7 +8,9 @@ import { artifact, clients, openWindow } from "./lib-evm.js";
 
 const fundCfg = JSON.parse(readFileSync(new URL("../config/fund.json", import.meta.url), "utf8"));
 const relay = await account("relay");
-const trustees = await Promise.all((["trustee1", "trustee2", "trustee3"] as const).map((r) => account(r)));
+const demo = await Promise.all((["trustee1", "trustee2"] as const).map((r) => account(r)));
+// Trustee 3 lives in a QoreX wallet: only its public address is known here.
+const trustees = [...demo.map((t) => ({ cosmos: t.cosmos, evm: t.evm })), { cosmos: fundCfg.qorexTrustee.native, evm: fundCfg.qorexTrustee.evm }];
 const { pub, wallet } = clients(relay);
 // Always a fresh unscoped window: one left over from an earlier deploy may not have enough value left.
 console.log(`window: ${await openWindow(relay, { blocks: 300, maxTxs: 2, targets: [] })}`);
@@ -22,8 +24,9 @@ console.log(`AbadiFund ${rc.contractAddress} block ${rc.blockNumber} tx ${hash}`
 const path = new URL("../config/chain.json", import.meta.url);
 let cfg: any = {};
 try { cfg = JSON.parse(readFileSync(path, "utf8")); } catch {}
+if (cfg.fund) (cfg.superseded ??= []).push(cfg.fund);
 cfg.fund = { address: rc.contractAddress, deployTx: hash, deployBlock: Number(rc.blockNumber) };
-cfg.trustees = trustees.map((t) => ({ native: t.cosmos, evm: getAddress(t.evm) }));
+cfg.trustees = trustees.map((t, i) => ({ native: t.cosmos, evm: getAddress(t.evm), holder: i === 2 ? "qorex" : "demo" }));
 cfg.school = { native: (await account("school")).cosmos, evm: getAddress((await account("school")).evm) };
 cfg.relay = { native: relay.cosmos, evm: getAddress(relay.evm) };
 cfg.donor = { native: (await account("donor")).cosmos, evm: getAddress((await account("donor")).evm) };
