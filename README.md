@@ -33,7 +33,8 @@ Abadi puts those promises in a contract on QoreChain's testnet and gives donors 
 
 Built for **Build Before Q-Day: The QoreChain Developer Fest**, Quantum Pass. I built it during the fest: the first
 commit is [`624b4a3`](https://github.com/aimanmalib/abadi/commit/624b4a3) on 2 December 2026 (UTC), the unmodified
-output of `create-qorechain-dapp`.
+output of `create-qorechain-dapp`. The submitted version is **1.0.0**, git tag
+[`v1.0.0`](https://github.com/aimanmalib/abadi/releases/tag/v1.0.0) ([CHANGELOG](CHANGELOG.md)).
 
 "Endowment (waqf)" names the practice that inspired the contract design. Abadi gives no religious ruling and makes no
 claim of compliance with any school or authority.

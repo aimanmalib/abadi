@@ -10,3 +10,5 @@ All dates are UTC.
 - PWA in English and Malay: fund, give (demo donor or QoreX), trustees (including trustee 3 in QoreX), try to empty
   it, ledger.
 - Evidence of a gift and a trustee signature from the real QoreX 0.4.6 extension.
+- First-screen actions (six attacks, a 2-of-3 release, a gift), a seventh test with a stolen classical key, an A4 poster
+  whose QR code opens the Give page in the QoreX app, and a demo film (85 s).
