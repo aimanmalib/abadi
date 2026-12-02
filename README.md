@@ -146,6 +146,19 @@ donor (QoreX or demo)            trustees (2 of 3)                         Abadi
 On a phone, the **Open in the QoreX app** button opens the page inside the QoreX app's browser
 (`link.qore.network/browse`). I have not tested the phone app on testnet.
 
+## Install it, and a poster for the donation box
+
+Abadi is an installable app (PWA): a manifest, icons and a service worker that keeps the app shell. Chrome's own
+installability check reports no errors on the live site ([`evidence/pwa-installable.json`](evidence/pwa-installable.json));
+the fund page shows **Install the app** where the browser offers it, and on an iPhone the Share → Add to Home Screen
+hint. The service worker never caches the fund's numbers, and `sw.js` is served with `Cache-Control: no-store`.
+
+<https://abadi.sasateguh.com/poster> prints an A4 poster in English and Malay for a donation box. Its QR code opens the
+Give page inside the QoreX app on a phone (`https://link.qore.network/browse?url=https%3A%2F%2Fabadi.sasateguh.com%2Fgive`,
+decoded from the printed PNG). [`docs/images/abadi-poster.pdf`](docs/images/abadi-poster.pdf) is a copy.
+
+<p align="center"><img src="docs/images/abadi-poster.png" width="300" alt="The A4 poster: give to the school's endowment, a QR code, and three steps in English and Malay"></p>
+
 ## Run it
 
 Needs Node 22, pnpm and Foundry.
