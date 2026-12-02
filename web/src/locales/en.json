@@ -77,7 +77,7 @@
   "trustees.release.refused": "The contract refused it: {reason}",
   "trustees.release.bytes": "{bytes}-byte signature",
   "attack.title": "Try to empty the fund",
-  "attack.lede": "Each button builds a release that should not pay and asks the real contract on the testnet (eth_call, so nothing is sent). The signatures are real ML-DSA-87 signatures from the demo trustees' keys unless the test says otherwise.",
+  "attack.lede": "Each button builds a release that should not pay and asks the real contract on the testnet (eth_call, so nothing is paid). The signatures are real ML-DSA-87 signatures from the demo trustees' keys unless the test says otherwise. The seventh test also broadcasts one classical-only transfer, which the chain refuses before it runs.",
   "attack.run": "Try it",
   "attack.running": "Asking the contract…",
   "attack.refused": "Refused by the contract",

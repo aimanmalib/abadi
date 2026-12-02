@@ -77,7 +77,7 @@
   "trustees.release.refused": "Kontrak menolaknya: {reason}",
   "trustees.release.bytes": "Tandatangan {bytes} bait",
   "attack.title": "Cuba kosongkan tabung",
-  "attack.lede": "Setiap butang membina pengeluaran yang sepatutnya tidak dibayar dan bertanya kepada kontrak sebenar di testnet (eth_call, jadi tiada yang dihantar). Tandatangan ialah tandatangan ML-DSA-87 sebenar dari kunci pemegang amanah demo kecuali ujian menyatakan sebaliknya.",
+  "attack.lede": "Setiap butang membina pengeluaran yang sepatutnya tidak dibayar dan bertanya kepada kontrak sebenar di testnet (eth_call, jadi tiada yang dibayar). Tandatangan ialah tandatangan ML-DSA-87 sebenar dari kunci pemegang amanah demo kecuali ujian menyatakan sebaliknya. Ujian ketujuh juga menyiarkan satu pemindahan klasik sahaja, yang ditolak rantaian sebelum ia berjalan.",
   "attack.run": "Cuba",
   "attack.running": "Bertanya kepada kontrak…",
   "attack.refused": "Ditolak oleh kontrak",
