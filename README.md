@@ -2,7 +2,7 @@
 
 <h1 align="center">Abadi</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/abadi/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/abadi/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/aimanmalib/abadi/blob/main/LICENSE"><img src="https://img.shields.io/github/license/aimanmalib/abadi" alt="Licence: Apache-2.0"></a> <img src="https://img.shields.io/badge/QoreChain-Diana%20testnet-2a7a97" alt="QoreChain Diana testnet"></p>
+<p align="center"><a href="https://github.com/aimanmalib/abadi/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/abadi/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/aimanmalib/abadi" alt="Licence: Apache-2.0"></a> <img src="https://img.shields.io/badge/QoreChain-Diana%20testnet-2a7a97" alt="QoreChain Diana testnet"></p>
 
 <p align="center"><b>An endowment that lasts forever needs keys that outlast Q-Day.</b> · <i>Tabung wakaf yang kekal selama-lamanya perlukan kunci yang tahan melepasi Q-Day.</i><br>
 <a href="https://abadi.sasateguh.com"><b>live app</b></a> · <a href="#judges-in-2-minutes">judges in 2 minutes</a> · <a href="#proof-on-testnet">proof on testnet</a> · <a href="#quantum-pass-requirements">Quantum Pass requirements</a> · <a href="#run-it">run it</a> · <a href="#limits">limits</a> · <a href="AI_USAGE.md">AI usage</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
