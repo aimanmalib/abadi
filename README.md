@@ -60,7 +60,7 @@ Every button sends a real testnet transaction or asks the real contract.
    testnet with `eth_call`. You should see seven refusals: `BadSignature` (one bit changed), `DuplicateSigner`,
    `NotTrustee` (a stranger with a real registered ML-DSA-87 key), `OverRate`, `PrincipalLocked`, `BadSignature`
    again (a paid release replayed) and `BadSignatureLength`: an attacker who stole trustee 2's classical secp256k1 key
-   signs with ECDSA (65 bytes), and its classical-only transfer of trustee 2's own QOR is refused by the chain too
+   signs with it (a 65-byte signature), and its classical-only transfer of trustee 2's own QOR is refused by the chain too
    ("hybrid PQC signature required"), with the balance shown before and after.
 3. **Trustees** → **Sign as trustees 1 and 2 and release**. Two ML-DSA-87 signatures are made, the contract checks
    both on chain, and 0.001 QOR goes to the school's account. The page shows each signature's size (4,627 bytes) and
