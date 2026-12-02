@@ -1,16 +1,20 @@
-<p align="center"><img src="web/public/icon-192.png" width="96" height="96" alt="Abadi"></p>
+<p align="center"><img src="brand/logo-512.png" width="112" height="112" alt="Abadi"></p>
 
 <h1 align="center">Abadi</h1>
 
-<p align="center"><b>An endowment that lasts forever needs keys that outlast Q-Day.</b><br>
-<i>Tabung wakaf yang kekal selama-lamanya perlukan kunci yang tahan melepasi Q-Day.</i><br>
-<a href="https://abadi.sasateguh.com"><b>live app</b></a> · <a href="https://abadi.sasateguh.com/video/abadi.mp4"><b>demo video</b></a> · <a href="#check-it-in-3-minutes">check it in 3 minutes</a> · <a href="#proof-on-testnet">proof on testnet</a> · <a href="#quantum-pass-requirements">Quantum Pass requirements</a> · <a href="#limits">limits</a> · <a href="AI_USAGE.md">AI usage</a></p>
+<p align="center"><a href="https://github.com/aimanmalib/abadi/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/abadi/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/aimanmalib/abadi/blob/main/LICENSE"><img src="https://img.shields.io/github/license/aimanmalib/abadi" alt="Licence: Apache-2.0"></a> <img src="https://img.shields.io/badge/QoreChain-Diana%20testnet-2a7a97" alt="QoreChain Diana testnet"></p>
+
+<p align="center"><b>An endowment that lasts forever needs keys that outlast Q-Day.</b> · <i>Tabung wakaf yang kekal selama-lamanya perlukan kunci yang tahan melepasi Q-Day.</i><br>
+<a href="https://abadi.sasateguh.com"><b>live app</b></a> · <a href="#judges-in-2-minutes">judges in 2 minutes</a> · <a href="#proof-on-testnet">proof on testnet</a> · <a href="#quantum-pass-requirements">Quantum Pass requirements</a> · <a href="#run-it">run it</a> · <a href="#limits">limits</a> · <a href="AI_USAGE.md">AI usage</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+<p align="center">▶︎ <a href="https://abadi.sasateguh.com/video/abadi.mp4"><b>demo video, 85 s</b></a> · <a href="https://abadi.sasateguh.com"><b>live app, no wallet</b></a> · <a href="#judges-in-2-minutes"><b>judges in 2 minutes</b></a></p>
 
 <p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="The Abadi fund page: the fund drawn as layers, a locked principal at the bottom and income above it, with this hour's release allowance marked"> <img src="docs/images/screenshot-mobile-ms.png" width="180" alt="The same page in Malay on an iPhone"></p>
 
 A school, a mosque or a charity that runs an endowment (waqf) makes donors two promises: the gift itself is never
 spent, and only a modest benefit is paid out, for a stated purpose. Donors usually cannot see either promise being
-kept. Trustees can be pressured. And the keys that guard money meant to last for generations have to outlast ECDSA.
+kept. Trustees can be pressured. And the keys that guard money meant to last for generations have to outlast today's elliptic-curve signatures.
 
 Abadi puts those promises in a contract on QoreChain's testnet and gives donors and trustees an installable app:
 
@@ -33,6 +37,16 @@ output of `create-qorechain-dapp`.
 
 "Endowment (waqf)" names the practice that inspired the contract design. Abadi gives no religious ruling and makes no
 claim of compliance with any school or authority.
+
+## Judges in 2 minutes
+
+1. Open <https://abadi.sasateguh.com/try> and press **Try all six**: six releases that should not pay, each refused by
+   the real contract on the testnet (`eth_call`, nothing is sent), with the contract's own error.
+2. Open **Trustees** and press **Sign as trustees 1 and 2 and release**: two ML-DSA-87 signatures, checked on chain,
+   pay 0.001 QOR to the school. The transaction link opens the explorer on testnet.
+
+The longer walk-through follows. The [demo video](https://abadi.sasateguh.com/video/abadi.mp4) (85 seconds) shows the
+same path on the live site and the real QoreX runs. Its narration is an AI clone of my own voice (ElevenLabs).
 
 ## Check it in 3 minutes
 
@@ -182,6 +196,20 @@ clean `git archive` of HEAD and keeps the previous image for `--rollback`.
   Tirai (scripts, server and deploy). Each adapted file says so in its header. See [`NOTICE`](NOTICE).
 - Fonts: Spectral and Public Sans (SIL Open Font License), through Fontsource.
 
+## AI disclosure
+
 I'm a solo builder in Malaysia. I built Abadi with AI coding agents, and [AI_USAGE.md](AI_USAGE.md) says how.
 
-Licence: [Apache-2.0](LICENSE).
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Work with Sasa Teguh
+
+I built this project. I run [Sasa Teguh](https://sasateguh.com), a studio in Malaysia that builds websites found on Google and in AI answers, and sets up systems like this one for businesses.
+
+[Book a call](https://sasateguh.com/book) · hello@sasateguh.com · [More from Sasa Teguh](https://github.com/sasateguh)

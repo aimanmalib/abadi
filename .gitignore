@@ -24,5 +24,13 @@ coverage/
 *.log
 /video/*
 !/video/README.md
+!/video/tangkap/
+!/video/skrip.json
+!/video/filem.json
+!/video/garis.json
+!/video/index.tmpl
+!/video/hyperframes.json
+!/video/transkrip.json
+!/video/JANA.json
 deploy/hos.env
 deploy/*_TAG
