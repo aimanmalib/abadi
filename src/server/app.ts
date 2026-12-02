@@ -51,7 +51,7 @@ function json(res: ServerResponse, status: number, body: unknown) {
   res.end(data);
 }
 
-async function readBody(req: IncomingMessage, max = 8 * 1024): Promise<any> {
+async function readBody(req: IncomingMessage, max = 16 * 1024): Promise<any> {
   let size = 0;
   const chunks: Buffer[] = [];
   for await (const c of req) {

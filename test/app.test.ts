@@ -86,3 +86,10 @@ describe("app", () => {
     expect(r.headers.get("location")).toBe(`https://explore.qore.network/tx/${"AB".repeat(32)}?network=testnet`);
   });
 });
+
+describe("request size", () => {
+  it("accepts a body carrying one ML-DSA-87 signature in hex (9,256 characters)", async () => {
+    const r = await post("/api/release/cosign", { qor: 0.001, purpose: "x", nonce: "1", signature: `0x${"ab".repeat(4627)}` });
+    expect(r.status).not.toBe(413);
+  });
+});

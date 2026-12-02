@@ -17,7 +17,7 @@ export function TrusteesView({ config, refresh }: Shared) {
   const [preview, setPreview] = useState<{ nonce: string; data: string; messageText: string }>();
   const [busy, setBusy] = useState<"" | "demo" | "qorex">("");
   const [out, setOut] = useState<ReleaseOut>();
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<{ from: "demo" | "qorex"; text: string }>();
   const [ready, setReady] = useState<Record<string, boolean>>({});
   const native = qorexNative();
 
@@ -30,11 +30,11 @@ export function TrusteesView({ config, refresh }: Shared) {
     return () => { live = false; };
   }, [amount, purpose, out]);
 
-  const fail = (e: unknown) => setError(e instanceof ApiError && e.code === "network" ? t("err.network") : (e as Error).message);
+  const fail = (from: "demo" | "qorex", e: unknown) => setError({ from, text: e instanceof ApiError && e.code === "network" ? t("err.network") : (e as Error).message });
 
   async function release() {
     setBusy("demo"); setOut(undefined); setError(undefined);
-    try { setOut(await api.release(amount, purpose)); refresh(); } catch (e) { fail(e); } finally { setBusy(""); }
+    try { setOut(await api.release(amount, purpose)); refresh(); } catch (e) { fail("demo", e); } finally { setBusy(""); }
   }
 
   async function releaseWithQorex() {
@@ -48,7 +48,7 @@ export function TrusteesView({ config, refresh }: Shared) {
       const sig = await signWithQorex(native, config.nativeChainId, acc.native, p.data);
       setOut(await api.cosign(amount, purpose, p.nonce, sig));
       refresh();
-    } catch (e) { fail(e); } finally { setBusy(""); }
+    } catch (e) { fail("qorex", e); } finally { setBusy(""); }
   }
 
   const name = (evm: string) => {
@@ -94,7 +94,7 @@ export function TrusteesView({ config, refresh }: Shared) {
         )}
         <button type="button" className="btn btn-primary" disabled={!!busy || !purpose} onClick={release}>{t("trustees.release.button")}</button>
         {busy === "demo" && <p className="status" role="status">{t("trustees.release.sending")}</p>}
-        {error && <p className="status bad" role="alert">{error}</p>}
+        {error?.from === "demo" && <p className="status bad" role="alert">{error.text}</p>}
         {out?.refused && <p className="status bad" role="alert">{t("trustees.release.refused", { reason: refusal(out.refused) })}</p>}
         {out?.tx && (
           <div className="released" role="status">
@@ -121,6 +121,7 @@ export function TrusteesView({ config, refresh }: Shared) {
           <p className="muted">{t("give.qorex.none")}</p>
         )}
         {busy === "qorex" && <p className="status" role="status">{t("trustees.release.sending")}</p>}
+        {error?.from === "qorex" && <p className="status bad" role="alert">{error.text}</p>}
       </section>
     </div>
   );
