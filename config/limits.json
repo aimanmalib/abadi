@@ -1,0 +1,19 @@
+{
+  "perIpWrites": 6,
+  "perIpWindowMinutes": 30,
+  "dailyWrites": 60,
+  "relayFloorQor": 2,
+  "donorFloorQor": 0.3,
+  "fundsCheckSeconds": 60,
+  "giftQor": [0.01, 0.02, 0.05],
+  "releaseMaxQor": 0.01,
+  "releaseGas": 1800000,
+  "giftGas": 700000,
+  "gasPriceUqor": 0.1,
+  "stateCacheSeconds": 6,
+  "purposes": [
+    "School meals for December 2026 (demo)",
+    "Textbooks for Year 3 (demo)",
+    "Clean water filter for the surau (demo)"
+  ]
+}
