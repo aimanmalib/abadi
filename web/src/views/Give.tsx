@@ -108,6 +108,7 @@ export function GiveView({ config, refresh }: Shared) {
               <a className="btn" href={qorexAppLink(location.href)}>{t("give.qorex.openApp")}</a>
             </>
           )}
+          <p className="small"><a href="/poster" onClick={(e) => { e.preventDefault(); history.pushState(null, "", "/poster"); dispatchEvent(new PopStateEvent("popstate")); }}>{t("poster.link")}</a></p>
           {account && <p className="muted small">{t("give.qorex.account", { account })}</p>}
           {result(wallet)}
         </section>

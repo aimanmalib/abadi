@@ -3,6 +3,7 @@ import { qor, short } from "../format";
 import { useI18n } from "../i18n";
 import { useCountdown, rateText } from "./common";
 import { QuickActions } from "./QuickActions";
+import { InstallButton } from "./Install";
 
 /** The fund drawn as layers: bedrock principal, a band of income above it, this hour's allowance marked in the income. */
 function Strata({ principal, income, allowance }: { principal: bigint; income: bigint; allowance: bigint }) {
@@ -66,6 +67,7 @@ export function FundView({ config, state, stateError, go, refresh }: Shared) {
         <div className="cta-row">
           <a className="btn btn-primary" href="/give" onClick={(e) => { e.preventDefault(); go("/give"); }}>{t("fund.give")}</a>
           <a className="btn" href="/try" onClick={(e) => { e.preventDefault(); go("/try"); }}>{t("fund.try")}</a>
+          <InstallButton />
         </div>
         {state && config && (
           <p className="fund-meta">

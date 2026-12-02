@@ -148,5 +148,10 @@
   "attack.classical.body": "Penyerang memegang kunci secp256k1 pemegang amanah 2 dan tiada yang lain. Ia menandatangani pengeluaran dengan ECDSA, kemudian cuba memindahkan QOR milik pemegang amanah 2 dengan transaksi klasik sahaja.",
   "attack.classical.chain": "Rantaian menolak pemindahan klasik sahaja: {reason}",
   "attack.classical.balance": "Baki pemegang amanah 2 sebelum dan selepas: {before} dan {after} mikro-QOR.",
-  "attack.classical.ecdsa": "Tandatangan ECDSA itu {bytes} bait; kontrak mahu 4,627 bait ML-DSA-87."
+  "attack.classical.ecdsa": "Tandatangan ECDSA itu {bytes} bait; kontrak mahu 4,627 bait ML-DSA-87.",
+  "poster.title": "Poster untuk peti derma",
+  "poster.lede": "Cetak pada A4 dan letak di sebelah peti. Kod QR membuka laman Beri di dalam apl QoreX di telefon (melalui link.qore.network).",
+  "poster.print": "Cetak poster",
+  "poster.link": "Cetak poster QR untuk peti derma",
+  "install.lede": "Abadi ialah apl: pasang untuk membuka tabung dari skrin utama."
 }

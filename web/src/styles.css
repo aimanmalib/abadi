@@ -840,3 +840,90 @@ select {
 .classical p {
   margin: 4px 0;
 }
+
+/* Poster (A4, printable) */
+.poster {
+  margin: 24px 0;
+  max-width: 640px;
+  aspect-ratio: 210 / 297;
+  background: #fff;
+  color: #16302a;
+  border: 1px solid var(--line);
+  padding: 7% 8%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5%;
+}
+.poster-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 1.6rem var(--serif);
+}
+.poster-mark {
+  width: 40px;
+  height: 40px;
+}
+.poster-title {
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  margin: 0;
+  max-width: none;
+}
+.poster-title.alt {
+  font-weight: 500;
+  color: #3f5b54;
+}
+.poster-qr {
+  width: 58%;
+  align-self: center;
+  margin: 2% 0;
+}
+.poster-qr svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.poster-steps {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 0.95rem;
+}
+.poster-steps li {
+  margin-bottom: 6px;
+}
+.poster-steps span {
+  display: block;
+  color: #4c625c;
+}
+.poster-fine {
+  margin-top: auto;
+  font-size: 0.7rem;
+  color: #4c625c;
+  overflow-wrap: anywhere;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print,
+  .poster-page > .no-print {
+    display: none !important;
+  }
+  .shell,
+  main {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+  .poster {
+    border: 0;
+    margin: 0;
+    max-width: none;
+    width: 210mm;
+    height: 297mm;
+  }
+}

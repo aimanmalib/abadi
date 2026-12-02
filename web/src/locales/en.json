@@ -148,5 +148,10 @@
   "attack.classical.body": "An attacker holds trustee 2's secp256k1 key and nothing else. It signs a release with ECDSA, then tries to move trustee 2's own QOR with a classical-only transaction.",
   "attack.classical.chain": "The chain refused the classical-only transfer: {reason}",
   "attack.classical.balance": "Trustee 2's balance before and after: {before} and {after} micro-QOR.",
-  "attack.classical.ecdsa": "The ECDSA signature is {bytes} bytes; the contract wants 4,627 bytes of ML-DSA-87."
+  "attack.classical.ecdsa": "The ECDSA signature is {bytes} bytes; the contract wants 4,627 bytes of ML-DSA-87.",
+  "poster.title": "Poster for a donation box",
+  "poster.lede": "Print it on A4 and put it next to the box. The QR code opens the Give page inside the QoreX app on a phone (through link.qore.network).",
+  "poster.print": "Print the poster",
+  "poster.link": "Print a QR poster for the donation box",
+  "install.lede": "Abadi is an app: install it to open the fund from your home screen."
 }

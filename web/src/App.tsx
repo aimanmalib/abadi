@@ -8,8 +8,9 @@ import { GiveView } from "./views/Give";
 import { LedgerView } from "./views/Ledger";
 import { TrusteesView } from "./views/Trustees";
 import { InstallButton } from "./views/Install";
+import { PosterView } from "./views/Poster";
 
-export const ROUTES = ["/", "/give", "/trustees", "/try", "/ledger"] as const;
+export const ROUTES = ["/", "/give", "/trustees", "/try", "/ledger", "/poster"] as const;
 export type Route = (typeof ROUTES)[number];
 const NAV: [Route, string][] = [["/", "nav.fund"], ["/give", "nav.give"], ["/trustees", "nav.trustees"], ["/try", "nav.attack"], ["/ledger", "nav.ledger"]];
 
@@ -62,12 +63,13 @@ export function App() {
     "/trustees": <TrusteesView {...shared} />,
     "/try": <AttackView {...shared} />,
     "/ledger": <LedgerView {...shared} />,
+    "/poster": <PosterView {...shared} />,
   };
 
   return (
     <div className="shell">
-      <p className="testnet">{t("testnet.banner")}</p>
-      <header className="top">
+      <p className="testnet no-print">{t("testnet.banner")}</p>
+      <header className="top no-print">
         <a className="brand" href="/" onClick={(e) => { e.preventDefault(); go("/"); }}>
           <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
             <rect x="4" y="17" width="24" height="11" rx="1.5" className="mark-stone" />
@@ -90,12 +92,12 @@ export function App() {
       </header>
       {state?.demo.paused && <p className="notice" role="status">{t("state.paused")}</p>}
       <main id="main" tabIndex={-1}>{views[route]}</main>
-      <footer className="foot">
+      <footer className="foot no-print">
         <InstallButton />
         <p>{t("footer.built")} <a href="https://github.com/aimanmalib/abadi">{t("footer.source")}</a></p>
         <p className="foot-waqf">{t("fund.waqf")}</p>
       </footer>
-      <nav className="nav-mobile" aria-label="Main">
+      <nav className="nav-mobile no-print" aria-label="Main">
         {NAV.map(([r, k]) => (
           <a key={r} href={r} aria-current={route === r ? "page" : undefined} onClick={(e) => { e.preventDefault(); go(r); }}>{t(k)}</a>
         ))}
