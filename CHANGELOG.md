@@ -2,6 +2,12 @@
 
 All dates are UTC.
 
+## 1.0.1 — 2026-12-02
+
+- Wording only, after a final judge-style review: the attack page's button says "Try all seven (6 + a stolen classical
+  key)", the README explains the six first-screen attacks against the seventh, and the README says trustee 3's QoreX test
+  wallet also ran Mentari's real-QoreX test (Abadi itself only calls Native to EVM).
+
 ## 1.0.0 — 2026-12-02
 
 - AbadiFund: principal that never leaves, income released with 2 of 3 trustees' ML-DSA-87 signatures (QoreSign

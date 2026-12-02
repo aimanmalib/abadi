@@ -94,7 +94,7 @@
   "attack.principal.body": "Dua pemegang amanah jujur meminta seluruh baki.",
   "attack.replay.title": "Main semula pengeluaran yang sudah dibayar",
   "attack.replay.body": "Tandatangan semula terma tepat pengeluaran terakhir yang sudah dibayar dan hantar sekali lagi.",
-  "attack.runAll": "Cuba ketujuh-tujuhnya",
+  "attack.runAll": "Cuba ketujuh-tujuhnya (6 + kunci klasik dicuri)",
   "ledger.title": "Lejar",
   "ledger.lede": "Setiap pemberian dan pengeluaran, dibaca dari rekod kontrak sendiri. Setiap satu dipaut ke transaksi testnetnya.",
   "ledger.gifts": "Pemberian",

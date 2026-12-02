@@ -33,8 +33,8 @@ Abadi puts those promises in a contract on QoreChain's testnet and gives donors 
 
 Built for **Build Before Q-Day: The QoreChain Developer Fest**, Quantum Pass. I built it during the fest: the first
 commit is [`624b4a3`](https://github.com/aimanmalib/abadi/commit/624b4a3) on 2 December 2026 (UTC), the unmodified
-output of `create-qorechain-dapp`. The submitted version is **1.0.0**, git tag
-[`v1.0.0`](https://github.com/aimanmalib/abadi/releases/tag/v1.0.0) ([CHANGELOG](CHANGELOG.md)).
+output of `create-qorechain-dapp`. The submitted version is **1.0.1**, git tag
+[`v1.0.1`](https://github.com/aimanmalib/abadi/releases/tag/v1.0.1) ([CHANGELOG](CHANGELOG.md)).
 
 "Endowment (waqf)" names the practice that inspired the contract design. Abadi gives no religious ruling and makes no
 claim of compliance with any school or authority.
@@ -43,7 +43,7 @@ claim of compliance with any school or authority.
 
 1. Open <https://abadi.sasateguh.com> and press **Try to empty it (6 attacks)** on the first screen: six releases
    that should not pay, each refused by the real contract on the testnet (`eth_call`, nothing is sent), with the
-   contract's own error.
+   contract's own error. (The **Try to empty it** page adds a seventh test: a stolen classical key.)
 2. Press **Release with 2 trustees** on the same screen: two ML-DSA-87 signatures, checked on chain, pay 0.001 QOR to
    the school, and the income figure above drops. **Give 0.01 QOR (no wallet)** raises it again.
 
@@ -87,7 +87,7 @@ Network: QoreChain `qorechain-diana` (EVM chain id 9800). Details and screenshot
 | Founding gifts from the relay (principal, income) | `6CFB6FBC3B517FE393C62C0116705BAB4AFD6C0F2D6F658D701E7EEC955C9AEF`, `472759AAA3EB417F6C8BB1A2BF4A4C2A5875E4AFBC1CC368137D290D1B016125` |
 | Trustee 1 | `qor1c3awjk6qfu2h53qhtjgv5lmsa6ynrcwzxcj3vj` (demo), ML-DSA-87 key registered with proof of possession `2C0FABF266C08B539C6A3C4EE52CFDD62E622BF7EB20827680C8D7D5A47A7C89` |
 | Trustee 2 | `qor1tm6sf0y9spjhep62850nzlc4ff6j2aejldkfk6` (demo), key `D1A1404821D93AA6F40818559F1A12260A7401B5C2ED90E307CA7AC1E83B29F6` |
-| Trustee 3 | `qor10ws822lk0lqvnp4w9uzauhsvdvaks3t33nr9wr`, a QoreX 0.4.6 test wallet; QoreX registered its key itself |
+| Trustee 3 | `qor10ws822lk0lqvnp4w9uzauhsvdvaks3t33nr9wr`, a QoreX 0.4.6 test wallet; QoreX registered its key itself. The same test wallet also ran Mentari's real-QoreX test (my earlier fest entry), so its history includes calls that are not Abadi's: Abadi itself only calls from the Native lane into the EVM (`MsgCrossVMCall`), never EVM to Native |
 | School (beneficiary) | `qor1f96k9eazu6fulqz2qy79j7tuc0554ylzhvzfpr` |
 | Relay (pays gas) | `qor1644czq0sl07e6n8uw23acw3an7njv80cg772de`, key `FC7D4F155523CE4CCC4B4C3C640BD84C941AB3AD17DC193C465C249D2CF47CB0` |
 | Demo donor | `qor19tdlhvem7cfrtx3xm2eslzqsvg0mjufd9ks46u`, key `381CB3B6D372325B65207790D20347BA9022F6A28A1E75ECF62777AE25548843` |

@@ -94,7 +94,7 @@
   "attack.principal.body": "Two honest trustees ask for the whole balance.",
   "attack.replay.title": "Replay a paid release",
   "attack.replay.body": "Sign the exact terms of the last paid release again and resend them.",
-  "attack.runAll": "Try all seven",
+  "attack.runAll": "Try all seven (6 + a stolen classical key)",
   "ledger.title": "Ledger",
   "ledger.lede": "Every gift and release, read from the contract's own records. Each links to its testnet transaction.",
   "ledger.gifts": "Gifts",
