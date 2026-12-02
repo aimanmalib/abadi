@@ -9,7 +9,7 @@ import { createApp } from "./app.js";
 import { loadConfig, NET } from "./config.js";
 import { FundReader, publicClient } from "./fund.js";
 import { RateLimiter } from "./limits.js";
-import { NativeSender } from "./native.js";
+import { balanceUqor, classicalSelfSend, NativeSender } from "./native.js";
 
 const root = resolve(process.env.ABADI_ROOT ?? ".");
 const { chain, fund, limits } = loadConfig(root);
@@ -24,6 +24,7 @@ const donorSender = new NativeSender(donor!, limits.gasPriceUqor);
 const actions = new Actions({
   reader, pub, nativeChainId: fund.nativeChainId, demoTrustees: [t1!, t2!], school: chain.school.evm, stranger: relay!,
   relay: relaySender, donor: donorSender, limits,
+  balance: balanceUqor, classicalSend: (acc) => classicalSelfSend(acc, limits.gasPriceUqor),
 });
 
 let fundsAt = 0;

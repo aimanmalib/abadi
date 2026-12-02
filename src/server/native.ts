@@ -8,14 +8,14 @@ export type Msg = { typeUrl: string; value: unknown };
 
 export class NativeSender {
   private queue: Promise<unknown> = Promise.resolve();
-  constructor(readonly acc: UnifiedAccount, private readonly gasPriceUqor: number) {}
+  constructor(readonly acc: UnifiedAccount, private readonly gasPriceUqor: number, private readonly mode: "hybrid" | "classical" = "hybrid") {}
 
   send(messages: Msg[], gas: number): Promise<{ hash: string; height: number }> {
     const run = async () => {
       const r = await fetch(`${NET.rest}/cosmos/auth/v1beta1/accounts/${this.acc.cosmos}`);
       const body: any = await r.json();
       const a = body.account?.base_account ?? body.account ?? {};
-      const signer = new EthNativeSigner(this.acc, { signMode: "hybrid", rest: NET.rest });
+      const signer = new EthNativeSigner(this.acc, { signMode: this.mode, rest: NET.rest });
       const transport = await StargateClient.connect(NET.rpc);
       try {
         const fee = { amount: [{ denom: "uqor", amount: String(Math.ceil(gas * this.gasPriceUqor)) }], gas: String(gas) };
@@ -32,4 +32,15 @@ export class NativeSender {
     this.queue = p.catch(() => undefined);
     return p;
   }
+}
+
+export async function balanceUqor(address: string): Promise<bigint> {
+  const r = await fetch(`${NET.rest}/cosmos/bank/v1beta1/balances/${address}/by_denom?denom=uqor`);
+  return BigInt(((await r.json()) as any).balance?.amount ?? 0);
+}
+
+/** 1 uqor to itself, classical signature only. On QoreChain an account with a registered PQC key cannot do this. */
+export async function classicalSelfSend(acc: UnifiedAccount, gasPriceUqor: number): Promise<string> {
+  const msg = { typeUrl: "/cosmos.bank.v1beta1.MsgSend", value: { fromAddress: acc.cosmos, toAddress: acc.cosmos, amount: [{ denom: "uqor", amount: "1" }] } };
+  return (await new NativeSender(acc, gasPriceUqor, "classical").send([msg], 200_000)).hash;
 }

@@ -3,6 +3,7 @@
 // pqcVerify run inside eth_call / the transaction); nothing here decides on the contract's behalf.
 import { createHash } from "node:crypto";
 import type { UnifiedAccount } from "@qorechain/sdk";
+import { privateKeyToAccount } from "viem/accounts";
 import { BaseError, ContractFunctionRevertedError, encodeFunctionData, getAddress, parseUnits, type Hex, type PublicClient } from "viem";
 import { CROSS_VM_CALL, giftParts, MSG_SEND, noteHash } from "../shared/gift.js";
 import { qoreSignMessage, releaseData, signRelease, type ReleaseTerms } from "../shared/release.js";
@@ -10,7 +11,7 @@ import { NET, type Limits } from "./config.js";
 import { fundAbi, type FundReader } from "./fund.js";
 import type { NativeSender } from "./native.js";
 
-export const ATTACKS = ["forged", "duplicate", "stranger", "overrate", "principal", "replay"] as const;
+export const ATTACKS = ["forged", "duplicate", "stranger", "overrate", "principal", "replay", "classical"] as const;
 export type Attack = (typeof ATTACKS)[number];
 
 export class ActionError extends Error {
@@ -42,6 +43,10 @@ export interface ActionDeps {
   relay: NativeSender;
   donor: NativeSender;
   limits: Limits;
+  /** uqor balance of a Native account. */
+  balance: (address: string) => Promise<bigint>;
+  /** Send 1 uqor from `acc` signed with its classical key only (the chain should refuse it). */
+  classicalSend: (acc: UnifiedAccount) => Promise<string>;
 }
 
 export class Actions {
@@ -146,8 +151,36 @@ export class Actions {
     return out;
   }
 
+  /**
+   * An attacker who stole trustee 2's classical (secp256k1) key, and nothing else. (1) It signs a release with ECDSA in
+   * trustee 2's slot: the contract wants a 4,627-byte ML-DSA-87 signature. (2) It tries to move trustee 2's own QOR
+   * with a classical-only transaction: the chain wants the hybrid extension. Nothing is spent either way.
+   */
+  private async classicalTheft() {
+    const t2 = this.d.demoTrustees[1];
+    const t = await this.terms(parseUnits("0.001", 18), this.d.limits.purposes[0]!);
+    const ecdsa = await privateKeyToAccount(t2.privateKey as Hex).signMessage({ message: releaseData(t) });
+    const [a, b] = this.d.demoTrustees.map((x) => getAddress(x.evm)) as [Hex, Hex];
+    const refused = await this.simulate([t.to, t.amount, t.purpose, [a, b], [this.sign(0, t), ecdsa]]);
+    const before = await this.d.balance(t2.cosmos);
+    let chain = "";
+    try {
+      const out = await this.d.classicalSend(t2);
+      chain = `ACCEPTED ${out}`;
+    } catch (e) {
+      chain = (e as Error).message.replace(/^.*?Log: /, "").slice(0, 240);
+    }
+    const after = await this.d.balance(t2.cosmos);
+    return {
+      kind: "classical" as Attack,
+      ...(refused ? { refused } : { accepted: true }),
+      detail: { what: "trustee 2's secp256k1 key, stolen: an ECDSA release signature, then a classical-only transfer", ecdsaBytes: String((ecdsa.length - 2) / 2), chain, balanceBefore: String(before), balanceAfter: String(after) },
+    };
+  }
+
   /** Try to empty the fund one way; returns the contract's own refusal (nothing is sent). */
   async attack(kind: Attack): Promise<{ kind: Attack; refused?: Refusal; accepted?: boolean; detail: Record<string, string> }> {
+    if (kind === "classical") return this.classicalTheft();
     const st = await this.d.reader.getState();
     const [a, b] = this.d.demoTrustees.map((x) => getAddress(x.evm)) as [Hex, Hex];
     const small = parseUnits("0.001", 18);

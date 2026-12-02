@@ -4,7 +4,7 @@ import { api, ApiError, type AttackOut } from "../api";
 import { useI18n } from "../i18n";
 import { useRefusalText } from "./common";
 
-const KINDS = ["forged", "duplicate", "stranger", "overrate", "principal", "replay"] as const;
+const KINDS = ["forged", "duplicate", "stranger", "overrate", "principal", "replay", "classical"] as const;
 type Row = { state: "idle" | "busy" | "done" | "error"; out?: AttackOut; error?: string };
 
 export function AttackView(_: Shared) {
@@ -51,6 +51,13 @@ export function AttackView(_: Shared) {
                   </p>
                 )}
                 {r.out?.accepted && <p className="verdict bad">{t("attack.accepted")}</p>}
+                {k === "classical" && r.out?.detail.chain && (
+                  <div className="classical">
+                    <p>{t("attack.classical.ecdsa", { bytes: r.out.detail.ecdsaBytes ?? "?" })}</p>
+                    <p><strong>{t("attack.classical.chain", { reason: "" })}</strong> <code className="wrap">{r.out.detail.chain}</code></p>
+                    <p>{t("attack.classical.balance", { before: r.out.detail.balanceBefore ?? "?", after: r.out.detail.balanceAfter ?? "?" })}</p>
+                  </div>
+                )}
                 {r.state === "error" && <p className="status bad">{r.error}</p>}
               </div>
             </li>

@@ -94,7 +94,7 @@
   "attack.principal.body": "Dua pemegang amanah jujur meminta seluruh baki.",
   "attack.replay.title": "Main semula pengeluaran yang sudah dibayar",
   "attack.replay.body": "Tandatangan semula terma tepat pengeluaran terakhir yang sudah dibayar dan hantar sekali lagi.",
-  "attack.runAll": "Cuba keenam-enamnya",
+  "attack.runAll": "Cuba ketujuh-tujuhnya",
   "ledger.title": "Lejar",
   "ledger.lede": "Setiap pemberian dan pengeluaran, dibaca dari rekod kontrak sendiri. Setiap satu dipaut ke transaksi testnetnya.",
   "ledger.gifts": "Pemberian",
@@ -138,5 +138,15 @@
   "release.qorex.title": "Tandatangan sebagai pemegang amanah 3 dengan QoreX",
   "release.qorex.body": "Jika anda memegang dompet pemegang amanah 3, QoreX menandatangani teks pengeluaran dengan signArbitrary; kunci demo pemegang amanah 1 menambah tandatangan kedua dan relay menghantarnya.",
   "release.qorex.button": "Tandatangan dengan QoreX sebagai pemegang amanah 3",
-  "release.qorex.notTrustee": "Akaun QoreX yang disambung {account} bukan pemegang amanah 3, jadi tandatangannya akan ditolak. Pemegang amanah 1 dan 2 di atas menunjukkan semakan yang sama."
+  "release.qorex.notTrustee": "Akaun QoreX yang disambung {account} bukan pemegang amanah 3, jadi tandatangannya akan ditolak. Pemegang amanah 1 dan 2 di atas menunjukkan semakan yang sama.",
+  "quick.title": "Cuba sekarang, tanpa dompet",
+  "quick.attack": "Cuba kosongkan (6 serangan)",
+  "quick.release": "Keluarkan dengan 2 pemegang amanah",
+  "quick.give": "Beri 0.01 QOR (tanpa dompet)",
+  "quick.seal": "Tandatangan {n}: ML-DSA-87 disemak di rantaian",
+  "attack.classical.title": "Curi kunci klasik pemegang amanah",
+  "attack.classical.body": "Penyerang memegang kunci secp256k1 pemegang amanah 2 dan tiada yang lain. Ia menandatangani pengeluaran dengan ECDSA, kemudian cuba memindahkan QOR milik pemegang amanah 2 dengan transaksi klasik sahaja.",
+  "attack.classical.chain": "Rantaian menolak pemindahan klasik sahaja: {reason}",
+  "attack.classical.balance": "Baki pemegang amanah 2 sebelum dan selepas: {before} dan {after} mikro-QOR.",
+  "attack.classical.ecdsa": "Tandatangan ECDSA itu {bytes} bait; kontrak mahu 4,627 bait ML-DSA-87."
 }

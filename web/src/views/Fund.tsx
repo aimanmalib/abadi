@@ -2,6 +2,7 @@ import type { Shared } from "../App";
 import { qor, short } from "../format";
 import { useI18n } from "../i18n";
 import { useCountdown, rateText } from "./common";
+import { QuickActions } from "./QuickActions";
 
 /** The fund drawn as layers: bedrock principal, a band of income above it, this hour's allowance marked in the income. */
 function Strata({ principal, income, allowance }: { principal: bigint; income: bigint; allowance: bigint }) {
@@ -26,7 +27,7 @@ function Strata({ principal, income, allowance }: { principal: bigint; income: b
   );
 }
 
-export function FundView({ config, state, stateError, go }: Shared) {
+export function FundView({ config, state, stateError, go, refresh }: Shared) {
   const { t } = useI18n();
   const left = useCountdown(state?.epochEndsAt, state?.readAt);
   const rate = config ? rateText(config.settings.rateBps) : "1%";
@@ -75,6 +76,7 @@ export function FundView({ config, state, stateError, go }: Shared) {
           </p>
         )}
       </section>
+      <QuickActions purpose={config?.limits.purposes[0]} refresh={refresh} />
       <section className="rules" aria-labelledby="rules-h">
         <h2 id="rules-h">{t("fund.rules.title")}</h2>
         <ul>

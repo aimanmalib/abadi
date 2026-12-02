@@ -94,7 +94,7 @@
   "attack.principal.body": "Two honest trustees ask for the whole balance.",
   "attack.replay.title": "Replay a paid release",
   "attack.replay.body": "Sign the exact terms of the last paid release again and resend them.",
-  "attack.runAll": "Try all six",
+  "attack.runAll": "Try all seven",
   "ledger.title": "Ledger",
   "ledger.lede": "Every gift and release, read from the contract's own records. Each links to its testnet transaction.",
   "ledger.gifts": "Gifts",
@@ -138,5 +138,15 @@
   "release.qorex.title": "Sign as trustee 3 with QoreX",
   "release.qorex.body": "If you hold the trustee 3 wallet, QoreX signs the release text with signArbitrary; trustee 1's demo key adds the second signature and the relay sends it.",
   "release.qorex.button": "Sign with QoreX as trustee 3",
-  "release.qorex.notTrustee": "The connected QoreX account {account} is not trustee 3, so its signature would be refused. Trustees 1 and 2 above show the same check."
+  "release.qorex.notTrustee": "The connected QoreX account {account} is not trustee 3, so its signature would be refused. Trustees 1 and 2 above show the same check.",
+  "quick.title": "Try it now, no wallet",
+  "quick.attack": "Try to empty it (6 attacks)",
+  "quick.release": "Release with 2 trustees",
+  "quick.give": "Give 0.01 QOR (no wallet)",
+  "quick.seal": "Signature {n}: ML-DSA-87 checked on chain",
+  "attack.classical.title": "Steal a trustee's classical key",
+  "attack.classical.body": "An attacker holds trustee 2's secp256k1 key and nothing else. It signs a release with ECDSA, then tries to move trustee 2's own QOR with a classical-only transaction.",
+  "attack.classical.chain": "The chain refused the classical-only transfer: {reason}",
+  "attack.classical.balance": "Trustee 2's balance before and after: {before} and {after} micro-QOR.",
+  "attack.classical.ecdsa": "The ECDSA signature is {bytes} bytes; the contract wants 4,627 bytes of ML-DSA-87."
 }

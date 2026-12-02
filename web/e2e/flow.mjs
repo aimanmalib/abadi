@@ -26,11 +26,23 @@ ok("no horizontal scroll", !(await page.evaluate(() => document.documentElement.
 const manifest = await page.evaluate(async () => (await fetch("/manifest.webmanifest")).json());
 ok("manifest has 192 and 512 icons", manifest.icons.some((i) => i.sizes === "192x192") && manifest.icons.some((i) => i.sizes === "512x512"));
 
+// The first screen: six attacks without changing tabs.
+await page.getByRole("button", { name: "Try to empty it (6 attacks)" }).click();
+await page.waitForFunction(() => document.querySelectorAll(".quick-list li.refused").length === 6, null, { timeout: 120_000 }).catch(() => {});
+ok("first screen: six refusals", (await page.locator(".quick-list li.refused").count()) === 6);
+if (write) {
+  const before = await page.locator(".fig-income .num").innerText();
+  await page.getByRole("button", { name: "Give 0.01 QOR (no wallet)" }).click();
+  await page.locator(".quick-item .status.ok, .quick-item .status.bad").first().waitFor({ timeout: 120_000 });
+  await page.waitForTimeout(2500);
+  ok("first screen: gift raises the income", (await page.locator(".fig-income .num").innerText()) !== before, `${before} -> ${await page.locator(".fig-income .num").innerText()}`);
+}
+
 await nav("Try to empty it");
-await page.getByRole("button", { name: "Try all six" }).click();
-await page.waitForFunction(() => document.querySelectorAll(".attack-row.is-refused").length === 6, null, { timeout: 120_000 }).catch(() => {});
+await page.getByRole("button", { name: "Try all seven" }).click();
+await page.waitForFunction(() => document.querySelectorAll(".attack-row.is-refused").length === 7, null, { timeout: 120_000 }).catch(() => {});
 const names = await page.locator(".attack-row .verdict code").allInnerTexts();
-ok("six refusals from the contract", names.length === 6, names.join(","));
+ok("seven refusals from the contract and the chain", names.length === 7, names.join(","));
 
 if (write) {
   await nav("Trustees");
