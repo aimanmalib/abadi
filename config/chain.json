@@ -1,0 +1,33 @@
+{
+  "fund": {
+    "address": "0x48c954ee23de8489fad5375dc2341f8a36785c76",
+    "deployTx": "0x90c7549f6bed630f33e8faa9c2b0e4f2499b7b14c8d1bea992d10ea75b1d0075",
+    "deployBlock": 11152725
+  },
+  "trustees": [
+    {
+      "native": "qor1c3awjk6qfu2h53qhtjgv5lmsa6ynrcwzxcj3vj",
+      "evm": "0xc47Ae95b404F157a44175c90cA7F70eE8931e1c2"
+    },
+    {
+      "native": "qor1tm6sf0y9spjhep62850nzlc4ff6j2aejldkfk6",
+      "evm": "0x5Ef504bC8580657C874A3d1f317F154A75257732"
+    },
+    {
+      "native": "qor1exlw06kqw9939nnvzzfel5r0yrm7qk07uxzkca",
+      "evm": "0xc9bEe7eAc0714b12ce6C10939fD06f20f7E059fE"
+    }
+  ],
+  "school": {
+    "native": "qor1f96k9eazu6fulqz2qy79j7tuc0554ylzhvzfpr",
+    "evm": "0x497562E7a2e693cf804a013C59797cc3E94A93e2"
+  },
+  "relay": {
+    "native": "qor1644czq0sl07e6n8uw23acw3an7njv80cg772de",
+    "evm": "0xD56b8101f0fbfd9D4cFc72A3dc3A3d9FA7261dF8"
+  },
+  "donor": {
+    "native": "qor19tdlhvem7cfrtx3xm2eslzqsvg0mjufd9ks46u",
+    "evm": "0x2aDbFbB33BF612359A26DAb30F8810621FB9712D"
+  }
+}

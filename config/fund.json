@@ -1,0 +1,6 @@
+{
+  "nativeChainId": "qorechain-diana",
+  "rateBps": 100,
+  "epochSeconds": 3600,
+  "note": "Demo settings: 1% of the principal per hour, so judges can see the cap and its reset. A real fund would use an annual rate such as 4% over a year (rateBps 400, epochSeconds 31536000)."
+}

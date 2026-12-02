@@ -32,6 +32,18 @@ contract Handler is QoreTest {
         endowed += amount;
     }
 
+    /// A bank transfer followed by endowPending or givePending, as a QoreX gift does.
+    function bankGift(uint256 amount, bool asPrincipal) external {
+        amount = bound(amount, 1, 100 ether);
+        vm.deal(address(fund), address(fund).balance + amount);
+        if (asPrincipal) {
+            fund.endowPending(bytes32(0));
+            endowed += amount;
+        } else {
+            fund.givePending(bytes32(0));
+        }
+    }
+
     function give(uint256 amount) external {
         amount = bound(amount, 1, 50 ether);
         fund.give{value: amount}(bytes32(0));
@@ -89,7 +101,7 @@ contract AbadiFundInvariantTest is QoreTest {
 
     /// The principal never leaves: the balance always covers it, and it equals the sum of endowments.
     function invariant_principalNeverLeaves() public view {
-        assertGe(address(fund).balance, fund.principal());
+        assertGe(address(fund).balance, fund.principal() + fund.income());
         assertEq(fund.principal(), handler.endowed());
     }
 

@@ -118,6 +118,36 @@ contract AbadiFundTest is QoreTest {
         assertEq(fund.donationCount(), 3);
     }
 
+    /// A bank transfer (simulated with vm.deal) booked by endowPending or givePending, as QoreX gifts are.
+    function test_bankTransferBookedAsPrincipalOrIncome() public {
+        vm.deal(address(fund), 3 ether);
+        assertEq(fund.pending(), 3 ether);
+        vm.prank(donor);
+        vm.expectEmit(true, true, false, true);
+        emit AbadiFund.Endowed(0, donor, 3 ether, keccak256("waqf"), 3 ether);
+        fund.endowPending(keccak256("waqf"));
+        assertEq(fund.principal(), 3 ether);
+        assertEq(fund.pending(), 0);
+        vm.deal(address(fund), 4 ether);
+        vm.prank(donor);
+        fund.givePending(bytes32(0));
+        assertEq(fund.income(), 1 ether);
+        assertEq(fund.totalGiven(), 1 ether);
+        vm.expectRevert(AbadiFund.NothingPending.selector);
+        fund.endowPending(bytes32(0));
+        vm.expectRevert(AbadiFund.NothingPending.selector);
+        fund.givePending(bytes32(0));
+    }
+
+    /// Unbooked QOR is not spendable: releases draw on booked income only.
+    function test_pendingIsNotSpendable() public {
+        _seed(100 ether, 0);
+        vm.deal(address(fund), 105 ether);
+        bytes[2] memory pre = _sigs(1, 2, school, 0.5 ether, PURPOSE);
+        vm.expectRevert(abi.encodeWithSelector(AbadiFund.PrincipalLocked.selector, 0.5 ether, 0));
+        fund.release(school, 0.5 ether, PURPOSE, [t0, t1], pre);
+    }
+
     function test_zeroGiftsRefused() public {
         vm.expectRevert(AbadiFund.ZeroAmount.selector);
         fund.endow(bytes32(0));

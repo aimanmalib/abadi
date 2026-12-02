@@ -9,7 +9,11 @@ import {Pqc} from "./lib/Pqc.sol";
 ///
 /// - `endow` adds to the principal. Nothing in this contract can send the principal anywhere: every release must
 ///   leave at least `principal` in the contract.
-/// - `give` (and any plain transfer) adds spendable income: the part of the balance above the principal.
+/// - `give` (and any plain EVM transfer) adds spendable income.
+/// - From the Native lane (QoreX), a gift is one transaction with two messages: a bank `MsgSend` of QOR to this
+///   contract's address, then a `MsgCrossVMCall` into `endowPending` or `givePending`, which books whatever arrived
+///   and is not yet booked. The chain refuses `funds` on a cross-VM call into the EVM lane ("send them separately"),
+///   so this is how a wallet that only signs Native transactions can give (decision 0001).
 /// - `release` pays income to a recipient for a stated purpose. It needs ML-DSA-87 signatures from two different
 ///   trustees, each read from the chain's key registry (`pqcKeyStatus`: registered, ML-DSA-87, 2,592 bytes,
 ///   possession proven) and checked with `pqcVerify`. The signed message is a QoreSign message-signing-v1 message,
@@ -41,7 +45,9 @@ contract AbadiFund {
 
     /// Sum of all endowments. Never decreases, never leaves.
     uint256 public principal;
-    /// Sum of all `give` gifts (plain transfers are income too but are not counted here).
+    /// Spendable income: gifts booked as income, less releases. Never more than the balance above the principal.
+    uint256 public income;
+    /// Sum of all gifts booked as income.
     uint256 public totalGiven;
     /// Sum of all releases.
     uint256 public totalReleased;
@@ -78,6 +84,8 @@ contract AbadiFund {
     /// The release would dip into the principal.
     error PrincipalLocked(uint256 requested, uint256 available);
     error TransferFailed();
+    /// Nothing has arrived that is not booked yet.
+    error NothingPending();
 
     constructor(string memory nativeChainId_, address[3] memory trustees_, uint256 rateBps_, uint256 epochLength_) {
         bytes memory id = bytes(nativeChainId_);
@@ -119,14 +127,34 @@ contract AbadiFund {
     /// @notice Add spendable income, released by the trustees within the rate.
     function give(bytes32 note) external payable {
         if (msg.value == 0) revert ZeroAmount();
-        totalGiven += msg.value;
-        emit Given(donationCount++, msg.sender, msg.value, note);
+        _bookIncome(msg.sender, msg.value, note);
     }
 
-    /// Plain transfers are income.
+    /// Plain EVM transfers are income.
     receive() external payable {
-        totalGiven += msg.value;
-        emit Given(donationCount++, msg.sender, msg.value, bytes32(0));
+        _bookIncome(msg.sender, msg.value, bytes32(0));
+    }
+
+    /// @notice Book QOR that arrived by bank transfer as principal, credited to the caller. Send the transfer and
+    /// this call in one transaction: anything unbooked can be booked by whoever calls first.
+    function endowPending(bytes32 note) external {
+        uint256 amount = pending();
+        if (amount == 0) revert NothingPending();
+        principal += amount;
+        emit Endowed(donationCount++, msg.sender, amount, note, principal);
+    }
+
+    /// @notice Book QOR that arrived by bank transfer as income, credited to the caller (same rule as endowPending).
+    function givePending(bytes32 note) external {
+        uint256 amount = pending();
+        if (amount == 0) revert NothingPending();
+        _bookIncome(msg.sender, amount, note);
+    }
+
+    function _bookIncome(address donor, uint256 amount, bytes32 note) private {
+        income += amount;
+        totalGiven += amount;
+        emit Given(donationCount++, donor, amount, note);
     }
 
     // -------------------------------------------------------------- release
@@ -150,6 +178,7 @@ contract AbadiFund {
         }
         releasedInEpoch += amount;
         totalReleased += amount;
+        income -= amount;
         emit Released(nonce++, to, amount, purposeHash, signers[0], signers[1], purpose);
         (bool sent,) = to.call{value: amount}("");
         if (!sent) revert TransferFailed();
@@ -185,17 +214,21 @@ contract AbadiFund {
         return Pqc.isQuantumReady(account);
     }
 
-    /// Income that may be released: the balance above the principal.
+    /// Income that may be released.
     function available() public view returns (uint256) {
-        uint256 bal = address(this).balance;
-        return bal > principal ? bal - principal : 0;
+        return income;
+    }
+
+    /// QOR that arrived by bank transfer and is not booked yet.
+    function pending() public view returns (uint256) {
+        return address(this).balance - principal - income;
     }
 
     /// What `release` could pay now: the smaller of the epoch's remaining allowance and the income.
-    function releasableNow() external view returns (uint256 allowance, uint256 income) {
+    function releasableNow() external view returns (uint256 allowance, uint256 spendable) {
         uint256 e = block.timestamp / epochLength;
         allowance = e == currentEpoch ? epochCap - releasedInEpoch : (principal * rateBps) / BPS;
-        income = available();
+        spendable = available();
     }
 
     /// What the release signatures commit to: domain, EVM chain, this contract, nonce, recipient, amount, purpose.
